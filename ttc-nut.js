@@ -141,12 +141,25 @@
       if (b && root.contains(b) && !b.classList.contains('sm-tier')) activate(b.dataset.tier);
     });
 
-    fetch(host.dataset.src).then(function (r) { return r.text(); }).then(function (text) {
-      host.innerHTML = text;
-      svg = host.querySelector('svg');
-      svg.addEventListener('click', function (e) { var g = e.target.closest('.sm-tier'); if (g) activate(g.dataset.tier); });
-      select(selected);
-    }).catch(function () { host.textContent = 'Không tải được sơ đồ khán phòng.'; });
+    function loadMap() {
+      fetch(host.dataset.src).then(function (r) { return r.text(); }).then(function (text) {
+        host.innerHTML = text;
+        svg = host.querySelector('svg');
+        svg.addEventListener('click', function (e) { var g = e.target.closest('.sm-tier'); if (g) activate(g.dataset.tier); });
+        select(selected);
+      }).catch(function () { host.textContent = 'Không tải được sơ đồ khán phòng.'; });
+    }
+    if ('IntersectionObserver' in window) {
+      var mapObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          mapObserver.disconnect();
+          loadMap();
+        }
+      }, { rootMargin: '800px' });
+      mapObserver.observe(host);
+    } else {
+      loadMap();
+    }
 
     function layoutBenefits() {
       if (phone.matches) list.before(benefitsHeading);

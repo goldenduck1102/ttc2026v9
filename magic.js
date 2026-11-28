@@ -50,12 +50,12 @@
         ph: Math.random() * 6.28, flick: Math.random() * 6.28, big: d > .88, warm: 0 };
     }
     function size() {
-      var dpr = Math.min(1.75, devicePixelRatio || 1), ow = W, oh = H;
+      var dpr = Math.min(finePointer.matches ? 1.75 : 1, devicePixelRatio || 1), ow = W, oh = H;
       W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       parts.forEach(function (p) { p.x = ow ? p.x / ow * W : p.x; p.y = oh ? p.y / oh * H : p.y; });
-      var n = Math.round(Math.max(90, Math.min(240, W * H / 6000)));
+      var n = Math.round(Math.max(finePointer.matches ? 90 : 48, Math.min(240, W * H / 6000)));
       while (parts.length < n) parts.push(make(true));
       parts.length = n;
       parts.forEach(function (p) { if (p.y === null) p.y = Math.random() * H; p.warm = p.x < W * seam ? 1 : 0; });
