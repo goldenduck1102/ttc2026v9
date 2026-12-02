@@ -71,7 +71,7 @@
       button.tabIndex = side === 'prev' || side === 'next' ? 0 : -1;
       button.setAttribute('aria-label', video.getAttribute('aria-label'));
     });
-    count.textContent = String(current + 1).padStart(2, '0') + ' / 05';
+    count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     play();
   }
 
