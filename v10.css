@@ -220,7 +220,7 @@ body *{font-variant-numeric:lining-nums!important}
   .w-title .w-a { font-size: 22px; margin-bottom: 2px; }
   .w-hero .w-title i { font-size: 19px; margin-top: 6px; }
   .w-row {
-    grid-template-columns: minmax(0, 1fr) clamp(260px, calc(80svh - 276px), 444px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(230px, calc(70.5svh - 243px), 392px) minmax(0, 1fr);
     margin-top: 14px;
   }
   .w-hint { margin-top: 12px; }
